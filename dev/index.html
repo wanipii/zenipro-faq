@@ -49,6 +49,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .idx a{color:var(--ink);text-decoration:none}
 .idx a:hover{color:var(--accent);text-decoration:underline}
 .idx li::marker{color:var(--accent);font-weight:700}
+.idx .gn{font-size:13px;font-weight:700;color:var(--lav);margin:10px 0 0}
+.ghead{font-family:var(--f-head);font-size:17px;margin:22px 0 12px;padding:5px 16px;background:var(--lav-soft);color:var(--lav);border-radius:999px;display:inline-block}
 article{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px;scroll-margin-top:150px}
 article h3{font-family:var(--f-head);font-size:18px;line-height:1.55;margin:0 0 10px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
 article h3 i{flex:none;font-style:normal;background:var(--accent-soft);color:var(--accent);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;margin-top:3px}
@@ -502,6 +504,16 @@ const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fmt=s=>esc(s).replace(/https?:\/\/[^\s)）]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>');
 const norm=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const GROUPS={
+ list:[
+  ["出品の進め方",["1日の作業ルーティン","1日にどれくらい","GENERIC申請（V2）","GENERIC申請で「ABIS","精密リサーチのあと","出品前チェックの商品名","出品画像の枚数","警告や停止になった"]],
+  ["広告",["Amazon広告（Ads）","広告で、どの商品","広告に商品を追加","広告費が"]],
+  ["在庫の整理",["出品したのに、ツールの在庫","在庫管理で「停止」","商品を削除したい","ツールで在庫を削除"]]],
+ sale:[
+  ["仕入れ・納品書",["注文が入った。","注文後の手順で","住所の自動入力","仕入れ元がAmazonではなく","仕入れ用のアカウント","仕入れ用のクレカ","仕入れの発送先"]],
+  ["出荷・キャンセル・返金",["売れたのに、仕入れ元が在庫切れ","返金・キャンセルのテンプレ","出荷通知が来ていない","購入者の住所に送れない","配送期限に余裕"]],
+  ["購入者・送料のこと",["購入者から「キャンセル","お届け先の名前","購入者から、嫌がらせ","送料で赤字","売れたのに、注文履歴に出ない"]]]};
+FAQ.forEach(f=>{const G=GROUPS[f.s];if(!G)return;G.forEach((g,gi)=>g[1].forEach(pre=>{if(f.q.startsWith(pre)){f.g=gi}}));if(f.g===undefined)console.error("group missing:",f.q);});
 FAQ.forEach((f,i)=>{f.id="q"+i;f.hay=norm(f.q+" "+f.a.join(" ")+" "+(f.k||""));});
 
 let stage="pre",query="";
@@ -555,8 +567,19 @@ function render(){
   }else{
     const S=STAGES.find(x=>x.id===view);
     h+='<div class="stagehead"><h2>'+esc(labelOf(S))+'</h2><p>'+esc(DESC[S.id])+'</p></div>';
-    h+='<div class="idx"><b>この段階の質問（'+list.length+'件）</b><ol>'+list.map(f=>'<li><a href="#'+f.id+'" data-jump="'+f.id+'">'+esc(f.q)+'</a></li>').join("")+'</ol></div>';
-    h+=list.map(article).join("");
+    const G=GROUPS[S.id];
+    const link=f=>'<li><a href="#'+f.id+'" data-jump="'+f.id+'">'+esc(f.q)+'</a></li>';
+    if(G){
+      const parts=G.map((g,gi)=>list.filter(f=>f.g===gi));
+      let n=1,ix="",body="";
+      parts.forEach((it,gi)=>{if(!it.length)return;
+        ix+='<div class="gn">'+esc(G[gi][0])+'</div><ol start="'+n+'">'+it.map(link).join("")+'</ol>';n+=it.length;
+        body+='<h2 class="ghead">'+esc(G[gi][0])+'</h2>'+it.map(article).join("");});
+      h+='<div class="idx"><b>この段階の質問（'+list.length+'件）</b>'+ix+'</div>'+body;
+    }else{
+      h+='<div class="idx"><b>この段階の質問（'+list.length+'件）</b><ol>'+list.map(link).join("")+'</ol></div>';
+      h+=list.map(article).join("");
+    }
     const i=STAGES.findIndex(x=>x.id===view),prev=STAGES[i-1],next=STAGES[i+1];
     h+='<div class="nav2"><span>'+(prev?'<button type="button" data-go="'+prev.id+'">← '+esc(labelOf(prev))+'</button>':"")+'</span><span>'+(next?'<button type="button" data-go="'+next.id+'">'+esc(labelOf(next))+' →</button>':"")+'</span></div>';
   }
