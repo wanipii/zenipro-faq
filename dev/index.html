@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .links a:hover{text-decoration:underline}
 .links a.hl{background:var(--accent);color:#fff;padding:5px 16px}
 .links a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (max-width:600px){.links{display:grid;grid-template-columns:1fr 1fr;gap:6px}.links a,.links a.hl{font-size:13px;text-align:center;padding:5px 6px}.links .pc{display:none}.links a[href="gurukon1.html"]{grid-column-start:1}}
+@media (max-width:600px){.links{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.links a{grid-column:span 2;font-size:11.5px;text-align:center;white-space:nowrap;padding:3px 0}.links a.hl{grid-column:span 5;font-size:12px;padding:4px 0}.links .pc{display:none}}
 .layout{display:block;padding-top:14px}
 .stagehead{display:grid;gap:4px;margin-bottom:14px}
 .stagehead h2{font-family:var(--f-head);font-size:26px;line-height:1.4;margin:0}
@@ -99,7 +99,7 @@ footer{margin-top:36px;font-size:12.5px;color:var(--mute)}
 <div class="wrap">
   <div class="top">
     <h1>たくろーさん物販ぜにプロ用FAQ <small>オプチャのやりとりから（11/12〜12/12）</small></h1>
-    <div class="links"><a href="https://zenipro.blueash-tools.net/" target="_blank" rel="noopener">ZENIPROツール ↗</a><a href="https://ectkr-kaizensaikuru.com/system-support/" target="_blank" rel="noopener">テキストサイト ↗</a><a href="https://ectkr-kaizensaikuru.com/system-support/mindset/" target="_blank" rel="noopener"><span class="pc">無在庫物販</span>マインドセット ↗</a><a href="https://docs.google.com/spreadsheets/d/14tlGdtO15LpQOBa4FTVwL91WjedM9MFno8Sgwx429AQ/edit?gid=71811015#gid=71811015" target="_blank" rel="noopener">ごまちゃんのスプシ ↗</a><a href="https://drive.google.com/drive/folders/1WzTNXH7-D2q7T3dQyAU5hnZ-eQId5K1T" target="_blank" rel="noopener">物販フォルダ ↗</a><a class="hl" href="gurukon1.html">11/26 <span class="pc">初回</span>グルコン<span class="pc">議事録</span></a><a class="hl" href="gurukon2.html">12/15 <span class="pc">第2回</span>グルコン<span class="pc">議事録</span></a></div>
+    <div class="links"><a href="https://zenipro.blueash-tools.net/" target="_blank" rel="noopener"><span class="pc">ZENIPRO</span>ツール<span class="pc"> ↗</span></a><a href="https://ectkr-kaizensaikuru.com/system-support/" target="_blank" rel="noopener">テキスト<span class="pc">サイト ↗</span></a><a href="https://ectkr-kaizensaikuru.com/system-support/mindset/" target="_blank" rel="noopener"><span class="pc">無在庫物販</span>マインド<span class="pc">セット ↗</span></a><a href="https://docs.google.com/spreadsheets/d/14tlGdtO15LpQOBa4FTVwL91WjedM9MFno8Sgwx429AQ/edit?gid=71811015#gid=71811015" target="_blank" rel="noopener"><span class="pc">ごまちゃんの</span>スプシ<span class="pc"> ↗</span></a><a href="https://drive.google.com/drive/folders/1WzTNXH7-D2q7T3dQyAU5hnZ-eQId5K1T" target="_blank" rel="noopener"><span class="pc">物販</span>フォルダ<span class="pc"> ↗</span></a><a class="hl" href="gurukon1.html">11/26 <span class="pc">初回</span>グルコン<span class="pc">議事録</span></a><a class="hl" href="gurukon2.html">12/15 <span class="pc">第2回</span>グルコン<span class="pc">議事録</span></a></div>
     <div class="bar"><label class="search"><input id="q" type="search" placeholder="キーワードで探す（例：残高証明、GENERIC、広告、送料）" autocomplete="off"><button id="clear" type="button" hidden>消す</button></label>
     <div class="tabs" id="tabsTop" role="tablist" aria-label="いまの段階"></div></div>
   </div>
