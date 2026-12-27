@@ -37,6 +37,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .links a{font-size:13.5px;font-weight:700;text-decoration:none;color:var(--lav);background:var(--lav-soft);border-radius:999px;padding:4px 14px}
 .links a:hover{text-decoration:underline}
+.notice{background:#fff;border:2px solid var(--accent);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.6}
+.notice b{color:var(--accent)}
+.notice ul{margin:2px 0 0;padding-left:1.2em}
 .links a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (max-width:600px){.links{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}.links a{grid-column:span 4;font-size:11.5px;text-align:center;white-space:nowrap;padding:5px 0}.links a:nth-child(4){grid-column:span 5}.links a:nth-child(6){grid-column:span 3}.links a.hl{grid-column:span 6}.links .pc{display:none}}
 .layout{display:block;padding-top:14px}
@@ -99,6 +102,7 @@ footer{margin-top:36px;font-size:12.5px;color:var(--mute)}
   <div class="top">
     <h1>たくろーさん物販ぜにプロ用FAQ <small>オプチャのやりとりから（11/12〜12/27）</small></h1>
     <div class="links"><a href="https://zenipro.blueash-tools.net/" target="_blank" rel="noopener">ZENIPROツール</a><a href="https://ectkr-kaizensaikuru.com/system-support/" target="_blank" rel="noopener">テキストサイト</a><a href="https://ectkr-kaizensaikuru.com/system-support/mindset/" target="_blank" rel="noopener"><span class="pc">無在庫物販</span>マインドセット</a><a href="https://docs.google.com/spreadsheets/d/14tlGdtO15LpQOBa4FTVwL91WjedM9MFno8Sgwx429AQ/edit?gid=71811015#gid=71811015" target="_blank" rel="noopener">ごまちゃんのスプシ</a><a href="https://drive.google.com/drive/folders/1WzTNXH7-D2q7T3dQyAU5hnZ-eQId5K1T" target="_blank" rel="noopener">物販フォルダ</a><a href="meet.html">Meetリンク</a><a class="hl" href="gurukon1.html">11/26 <span class="pc">初回</span>グルコン議事録</a><a class="hl" href="gurukon2.html">12/15 <span class="pc">第2回</span>グルコン議事録</a></div>
+    <div class="notice"><b>たくろーさんからのお知らせ｜年末年始（12/27）</b><ul><li>配送サービスは<strong>12/31〜1/2が休業</strong>。それ以外は稼働。</li><li>仕入れ元の配送も延びやすいので、任意で、ツール設定のプロファイル「追加する作業出荷作業日数」を＋5日などに。</li><li>販売を止めたい人は、セラセンの休店設定か、「在庫0」のプロファイルを作って各ショップに割り当てる。</li></ul></div>
     <div class="bar"><label class="search"><input id="q" type="search" placeholder="キーワードで探す（例：残高証明、GENERIC、広告、送料）" autocomplete="off"><button id="clear" type="button" hidden>消す</button></label>
     <div class="tabs" id="tabsTop" role="tablist" aria-label="いまの段階"></div></div>
   </div>
@@ -348,7 +352,9 @@ const FAQ=[
  "→①ツール設定→在庫設定→出荷作業日数を延ばす（4日ほど）。",
  "→②ツール設定→新規プロファイル→在庫を0にして、全在庫を0にする（どの商品も売れなくなる）。",
  "→③セラセン→設定→アカウント情報→ストアのステータス→休止設定（休店になる）。",
- "納品書の発送（外注さん）は、12/31〜1/2は集荷・発送ができない。"],k:"年末年始 お休み設定 休止 休暇 出荷作業日数 在庫0 ストアのステータス 長期休み 集荷不可 12/31 納品書"},
+ "納品書の発送（外注さん）は、12/31〜1/2は集荷・発送ができない。",
+ "たくろーさんのお知らせ（12/27）：配送サービスは12/31〜1/2が休業、それ以外は稼働。仕入れ元の配送も延びることがあるので、任意で、ツール設定のプロファイルの「追加する作業出荷作業日数」を＋5日などにしておくとよい。",
+ "→販売を止めたい人は、セラセンから休店設定をするか、ツール設定のプロファイルで「在庫0」のものを新しく作って、各ショップに割り当てる。全在庫が0になって、注文が入らなくなる。"],k:"年末年始 お休み設定 休止 休暇 出荷作業日数 在庫0 ストアのステータス 長期休み 集荷不可 12/31 納品書"},
 {s:"list",q:"Amazon広告（Ads）の画面が動画と違う。",
  a:["メインアカウント（GENERIC V2用ではない方）でログインしているか確認する。ショップ詳細・ウェブサイトの入力画面が出たら、セラーメニュー→マーケティング→広告コンソールから入り、「スポンサープロダクト広告を始める」を押す。",
  "初回はスマホでもできるが、2回目以降は追加ボタンが隠れるので、PCが楽。",
